@@ -2,7 +2,7 @@
 
 This repository contains academic lecture notes on general relativity and Lorentzian geometry developed from Edward Witten's lectures and written treatments of causal structure, together with standard references in mathematical relativity. The notes are independent scholarly expositions: they reorganize the lecture material, supply definitions and intermediate arguments, expand calculations, and place the results within the established literature.
 
-The repository is organized by lecture. Each directory contains the LaTeX source, bibliography, and compiled PDF for one lecture.
+The repository is organized by lecture. Each directory contains the LaTeX source and bibliography for one lecture; the compiled document is generated from the corresponding `main.tex`.
 
 ## Lecture notes
 
@@ -20,8 +20,7 @@ gr_witten/
 └── lecture_01/
     ├── main.tex
     ├── body.tex
-    ├── references.bib
-    └── lecture_notes_causality_compactness_global_hyperbolicity_v4.pdf
+    └── references.bib
 ~~~
 
 Additional lectures will be added as `lecture_02/`, `lecture_03/`, and so forth, preserving the same shallow structure.
