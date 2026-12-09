@@ -1,0 +1,471 @@
+\section{Introduction}
+\label{sec:introduction}
+
+Lorentzian causality theory is the part of general relativity in which the indefinite signature of the metric becomes a global organizing principle. The local differential geometry of the Levi--Civita connection, curvature, and geodesics closely parallels Riemannian geometry, but the Lorentzian metric additionally separates tangent directions into timelike, null, and spacelike classes. This separation produces light cones, causal order, horizons, domains of dependence, and the possibility of causal pathologies. These notes study the global hypotheses that give compactness to families of causal curves and ensure that the Lorentzian time separation between causally related events is realized by a geodesic.
+
+The main written source is Witten's review of Lorentzian causality and singularity theory, Ref.\,\cite{Witten2020}. Lecture 1 of his 2022 Princeton course provides the pedagogical sequence followed here and is used as a complementary source, Ref.\,\cite{WittenPhysics539Lecture1}. The mathematical formulation is compared with the standard treatments in Refs.\,\cite{HawkingEllis1973,ONeill1983,Wald1984,Beem1996,MinguzziSanchez2008,Minguzzi2019}. Sec.\,\ref{sec:lorentzian-causality} fixes the causal notation. Sec.\,\ref{sec:minkowski-compactness} proves the flat-spacetime compactness mechanism and separates compactness from upper semicontinuity and regularity. Sec.\,\ref{sec:strong-causality} studies punctured Minkowski spacetime and anti-de Sitter spacetime, separates strong causality from causal-diamond compactness, and establishes the compact-set length bound needed later. Sec.\,\ref{sec:global-hyperbolicity} introduces Cauchy hypersurfaces, domains of dependence, and global hyperbolicity. Sec.\,\ref{sec:limit-curves} completes the argument with limit curves and the Avez--Seifert theorem. The final section indicates how these results feed into geodesic focusing and singularity theorems.
+
+
+\vspace{0.6em}
+\noindent\textbf{Notation and terminology.}
+\vspace{0.3em}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.06}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} X@{}}
+\toprule
+Term & Notation & Meaning in these notes \\
+\midrule
+Chronological sets & $I^{\pm}(p)$ & Events connected to $p$ by future- or past-directed timelike curves. \\
+Causal sets & $J^{\pm}(p)$ & Events connected to $p$ by future- or past-directed causal curves, with $p$ included. \\
+Future cone & $C^{+}_p$ & Closed cone consisting of future-directed causal vectors together with the zero vector in $T_p\M$; $C^+$ denotes the corresponding cone field. \\
+Causal diamond & $\Dmd{p}{q}$ & $J^+(p)\cap J^-(q)$ for $p\leq q$. \\
+Causal path space & $\mathcal C(p,q)$ & Future-directed causal paths from $p$ to $q$, modulo increasing reparametrization. \\
+Auxiliary metric & $h$ & Positive-definite Riemannian metric used for distances, arclength, and compactness arguments. \\
+Lorentzian length & $L_g(\gamma)$ & Proper-time length of a causal curve; null portions contribute zero. \\
+Strong causality & -- & Local causal condition admitting arbitrarily small causally convex neighborhoods. \\
+Domain of dependence & $D^{\pm}(S)$ & $D^+$ (resp. $D^-$) consists of points whose past- (resp. future-) inextendible causal curves meet $S$. \\
+Cauchy horizons & $H^{\pm}(S)$ & Boundaries of the future and past domains controlled by data on $S$. \\
+Global hyperbolicity & -- & Strong causality together with compact causal diamonds in the classical definition. \\
+Lorentzian distance & $d_g(p,q)$ & Supremum of $L_g$ over $\mathcal C(p,q)$, with value zero when $q\notin J^+(p)$. \\
+\bottomrule
+\end{tabularx}
+}
+
+\section{Lorentzian geometry and causal structure}
+\label{sec:lorentzian-causality}
+
+Let $(\M,g)$ be a connected smooth manifold of dimension $n\geq2$ endowed with a Lorentzian metric of signature $(-,+,\ldots,+)$. For $p\in\M$ and a nonzero tangent vector $v\in T_p\M$, its causal character is determined by the sign of $g(v,v)$,
+\begin{align}
+ g(v,v)&<0, && \text{$v$ timelike}, \label{eq:timelike-vector}\\
+ g(v,v)&=0, && \text{$v$ null}, \label{eq:null-vector}\\
+ g(v,v)&>0, && \text{$v$ spacelike}. \label{eq:spacelike-vector}
+\end{align}
+A nonzero timelike or null vector is called causal. The timelike cone has two connected components at every point. A time orientation is a continuous choice of one component as future-directed; once it is fixed, causal vectors and curves can be labeled future- or past-directed. In these notes a spacetime means a connected time-oriented Lorentzian manifold.
+
+\begin{definition}[Causal curve]
+A continuous curve $\gamma:I\rightarrow\M$ is future-directed causal if it is locally Lipschitz in smooth coordinate charts, equivalently locally Lipschitz with respect to any auxiliary Riemannian metric, and if its tangent is future-directed causal almost everywhere. The almost-everywhere tangent exists by Rademacher's theorem. A causal curve is timelike when its tangent is timelike almost everywhere and null when its tangent is null almost everywhere.
+\label{def:causal-curve}
+\end{definition}
+
+The locally Lipschitz class is the natural one for global compactness arguments. Uniform limits of smooth causal curves need not remain smooth, whereas uniform limits with a common Lipschitz bound remain Lipschitz. Two future-directed parametrizations related by an orientation-preserving reparametrization represent the same oriented causal path. This distinction will allow a convenient choice of parametrization without changing the geometric curve.
+
+For $p\in\M$, the chronological future $I^+(p)$ consists of the events reachable from $p$ by future-directed timelike curves, and the causal future $J^+(p)$ consists of the events reachable by future-directed causal curves, with $p$ included. The corresponding past sets are $I^-(p)$ and $J^-(p)$. The relations are denoted by
+\begin{align}
+ p\ll q &\quad\Longleftrightarrow\quad q\in I^+(p), \label{eq:chronological-relation}\\
+ p\leq q &\quad\Longleftrightarrow\quad q\in J^+(p). \label{eq:causal-relation}
+\end{align}
+The chronological relation is open. The causal relation can fail to be closed in a general spacetime, so global causal hypotheses enter naturally when limits of curves are studied.
+
+Minkowski spacetime is the local model. In inertial coordinates $x^{\mu}=(t,\bm{x})$,
+\be
+ \dd s^2=-\dd t^2+\dd\bm{x}^{2}.
+ \label{eq:minkowski-metric}
+\ee
+For a differentiable curve $\gamma(\lambda)=(t(\lambda),\bm{x}(\lambda))$, the causal condition reads
+\be
+ -\dot t^{\,2}+|\dot{\bm{x}}|^2\leq0.
+ \label{eq:minkowski-causal-condition}
+\ee
+If the curve is future-directed, then $\dot t>0$ and $t$ can be used as a parameter. Dividing Eq.\,\eqref{eq:minkowski-causal-condition} by $\dot t^{\,2}$ gives
+\be
+ \left|\frac{\dd\bm{x}}{\dd t}\right|\leq1.
+ \label{eq:minkowski-speed-bound}
+\ee
+In units with $c=1$, Eq.\,\eqref{eq:minkowski-speed-bound} is the usual speed-of-light bound. Its analytic content will be more important below: it is a uniform Lipschitz estimate on every causal curve parametrized by Minkowski time.
+
+\section{Causal diamonds and compactness in Minkowski spacetime}
+\label{sec:minkowski-compactness}
+
+Let $p,q\in\M$ with $p\leq q$. To avoid collision with the notation $D(S)$ for domains of dependence, define the causal diamond by
+\be
+ \Dmd{p}{q}:=J^+(p)\cap J^-(q).
+ \label{eq:causal-diamond}
+\ee
+Every future-directed causal curve from $p$ to $q$ lies in $\Dmd{p}{q}$. If $r$ is a point on such a curve, the segment from $p$ to $r$ proves $r\in J^+(p)$ and the remaining segment proves $r\in J^-(q)$. In Minkowski spacetime the diamond between distinct causally related events is closed and bounded in the Euclidean topology and is therefore compact.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.88]
+  \draw[->] (-3.1,0) -- (3.1,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,5.3) node[above] {$t$};
+  \coordinate (p) at (0,0.6);
+  \coordinate (q) at (0,4.5);
+  \fill (p) circle (1.5pt) node[below right] {$p$};
+  \fill (q) circle (1.5pt) node[above right] {$q$};
+  \draw[thick] (p) -- (-1.95,2.55) -- (q) -- (1.95,2.55) -- cycle;
+  \draw[thick] plot[smooth] coordinates {(0,0.6) (0.40,1.35) (0.05,2.10) (0.48,2.95) (0.18,3.75) (0,4.5)};
+  \node at (1.05,2.55) {$\mathcal{J}(p,q)$};
+\end{tikzpicture}
+\caption{Causal diamond in two-dimensional Minkowski spacetime. Every future-directed causal path from $p$ to $q$ is contained in $\mathcal{J}(p,q)$.}
+\label{fig:causal-diamond}
+\end{figure}
+
+Compactness of the image region must be supplemented by equicontinuity of the curve family. Consider, in two-dimensional Minkowski spacetime,
+\be
+ \gamma_n(t)=\bigl(t,\sin(\pi n t)\bigr),\qquad 0\leq t\leq1.
+ \label{eq:oscillatory-curves}
+\ee
+All images lie in the compact rectangle $[0,1]\times[-1,1]$. Nevertheless the family is not equicontinuous. Indeed, with $t_n=1/(2n)$,
+\be
+ |x_n(t_n)-x_n(0)|=1,
+ \qquad |t_n-0|=\frac{1}{2n}\longrightarrow0.
+ \label{eq:oscillatory-nonequicontinuity}
+\ee
+Eq.\,\eqref{eq:oscillatory-nonequicontinuity} directly violates equicontinuity. Causal curves obey a common modulus of continuity through Eq.\,\eqref{eq:minkowski-speed-bound}.
+
+Introduce the auxiliary Euclidean metric
+\be
+ h=\dd t^2+\dd\bm{x}^{2}.
+ \label{eq:auxiliary-euclidean-metric}
+\ee
+The auxiliary metric $h$ supplies a positive distance and arclength for the compactness argument. In any spacetime dimension, a causal curve parametrized by $t$ has $h$-length
+\be
+ L_h(\gamma)=\int_{t_p}^{t_q}\sqrt{1+\left|\frac{\dd\bm{x}}{\dd t}\right|^2}\,\dd t.
+ \label{eq:h-length}
+\ee
+Let $\Delta t=t_q-t_p>0$. Eq.\,\eqref{eq:minkowski-speed-bound} bounds the integrand in Eq.\,\eqref{eq:h-length} between $1$ and $\sqrt2$, and therefore
+\be
+ \Delta t\leq L_h(\gamma)\leq\sqrt2\,\Delta t.
+ \label{eq:h-length-bound}
+\ee
+For endpoints $p=(0,0)$ and $q=(\Delta t,0)$, the lower bound is attained by the vertical inertial segment. The upper bound is also attained: every piecewise null curve between these endpoints has $|\dd x/\dd t|=1$ almost everywhere, for example the broken null curve with one corner at $(\Delta t/2,\Delta t/2)$.
+
+Let $\mathcal C(p,q)$ denote future-directed causal paths from $p$ to $q$, modulo increasing reparametrizations. Parametrize each representative by normalized $h$-arclength $s\in[0,1]$. Eq.\,\eqref{eq:h-length-bound} gives a uniform Lipschitz bound and the images lie in the compact diamond. Arzel\`a--Ascoli therefore gives a uniformly convergent subsequence. The remaining step is to verify causality and nondegeneracy of the limit. For $s_1<s_2$, the displacement of every approximating curve is a future-directed causal vector in the affine sense,
+\be
+ \gamma_n(s_2)-\gamma_n(s_1)\in C^+,
+ \label{eq:closed-cone-increments}
+\ee
+where $C^+$ is the closed future cone of Minkowski space. Convexity of $C^+$ gives Eq.\,\eqref{eq:closed-cone-increments} for each $\gamma_n$, because the displacement is the integral of tangent vectors in the cone. Closedness of $C^+$ then lets Eq.\,\eqref{eq:closed-cone-increments} pass to the uniform limit. A Lipschitz curve whose increments lie in $C^+$ has future-directed causal tangent almost everywhere. Moreover, normalized $h$-arclength prevents collapse to a constant segment. Since $\dd t/\dd\ell_h\geq1/\sqrt2$ along a future-directed causal curve and $L_h(\gamma_n)\geq\Delta t$, one has
+\be
+ t_n(s_2)-t_n(s_1)\geq\frac{\Delta t}{\sqrt2}(s_2-s_1),
+ \label{eq:nondegenerate-time-bound}
+\ee
+and the same inequality holds in the limit. The limit curve is therefore future-directed causal and nonconstant on every nontrivial parameter interval.
+
+\begin{proposition}[Compactness in Minkowski spacetime]
+Let $p\neq q$ with $p\leq q$ in Minkowski spacetime. Every sequence of future-directed causal paths from $p$ to $q$ admits a subsequence converging in the natural $C^0$ topology on unparametrized causal paths.
+\label{prop:minkowski-path-compactness}
+\end{proposition}
+
+The dyadic diagonal argument used in Ref.\,\cite{WittenPhysics539Lecture1} is an explicit version of the same mechanism. One extracts subsequences converging at $1/2$, then at $1/4$ and $3/4$, and then at all dyadic rationals. The common Lipschitz bound extends convergence from the dense dyadic set to the whole interval.
+
+For a future-directed causal curve $\gamma:[a,b]\rightarrow\M$, define its Lorentzian length by
+\be
+ L_g(\gamma)=\int_a^b\sqrt{-g(\dot\gamma,\dot\gamma)}\,\dd\lambda.
+ \label{eq:lorentzian-length}
+\ee
+For a timelike worldline this is the elapsed proper time, denoted $\tau(\gamma)$. Null portions contribute zero. If $p=(0,\bm0)$ and $q=(\Delta t,\bm0)$ in Minkowski spacetime, a timelike curve parametrized by $t$ satisfies
+\be
+ \tau(\gamma)=\int_0^{\Delta t}\sqrt{1-\left|\frac{\dd\bm{x}}{\dd t}\right|^2}\,\dd t.
+ \label{eq:proper-time-minkowski}
+\ee
+The integrand is at most unity, hence
+\be
+ \tau(\gamma)\leq\Delta t,
+ \label{eq:minkowski-proper-time-max}
+\ee
+with equality only for the inertial segment at fixed spatial position. This is the geometric content of differential aging between fixed timelike-separated events.
+
+The Lorentzian length functional is upper semicontinuous in the uniform topology. In Minkowski spacetime the statement follows directly from the reverse triangle inequality. For causally related events $x\leq y$, define
+\be
+ \tau_{\mathrm M}(x,y)=\sqrt{-\eta(y-x,y-x)}.
+ \label{eq:minkowski-separation}
+\ee
+By Poincar\'e invariance, Eq.\,\eqref{eq:minkowski-proper-time-max} implies that the straight causal segment from $x$ to $y$ has length $\tau_{\mathrm M}(x,y)$ and maximizes Lorentzian length between those endpoints. For any partition $a=s_0<\cdots<s_m=b$ of a causal curve, Eq.\,\eqref{eq:minkowski-proper-time-max} applied to each subsegment gives
+\be
+ L_g(\gamma)\leq \sum_{i=0}^{m-1}\tau_{\mathrm M}\!\left(\gamma(s_i),\gamma(s_{i+1})\right).
+ \label{eq:minkowski-partition-bound}
+\ee
+The reverse triangle inequality shows that this sum cannot increase when the partition is refined. For a Lipschitz causal curve, almost-everywhere differentiability and dominated convergence applied to the associated polygonal approximations give
+\be
+ L_g(\gamma)=\inf_{\mathcal P}\sum_i \tau_{\mathrm M}\!\left(\gamma(s_i),\gamma(s_{i+1})\right),
+ \label{eq:minkowski-length-partition-infimum}
+\ee
+where the infimum runs over all finite partitions $\mathcal P$ of $[a,b]$; see also Ref.\,\cite{Minguzzi2019}. If $\gamma_n\to\gamma$ uniformly, continuity of $\tau_{\mathrm M}$ on the closed future cone implies, for every fixed partition,
+\begin{align}
+ \limsup_{n\to\infty}L_g(\gamma_n)
+ &\leq \sum_{i=0}^{m-1}\tau_{\mathrm M}\!\left(\gamma(s_i),\gamma(s_{i+1})\right).
+ \label{eq:minkowski-usc-partition}
+\end{align}
+Taking the infimum over partitions yields
+\be
+ L_g(\gamma)\geq\limsup_{n\rightarrow\infty}L_g(\gamma_n).
+ \label{eq:upper-semicontinuity}
+\ee
+The inequality can be strict. Piecewise null zigzag curves from $p=(0,0)$ to $q=(\Delta t,0)$ can converge uniformly to the vertical timelike segment: every zigzag has zero Lorentzian length, while the limit has length $\Delta t$. The curved-spacetime upper-semicontinuity theorem is proved in Ref.\,\cite{Minguzzi2019}.
+
+The local regularity of a maximizing curve follows from the maximizing property of radial geodesics in convex normal neighborhoods.
+
+\begin{lemma}[Regularity of a maximizing causal curve]
+Let $\gamma$ be a causal curve that maximizes Lorentzian length between its endpoints. Every subsegment of $\gamma$ is also maximizing. If a subsegment is contained in a convex normal neighborhood, then, up to reparametrization, it coincides with the unique radial causal geodesic between its endpoints. Consequently a maximizing causal curve is a causal geodesic up to reparametrization; no a priori smoothness assumption is required.
+\label{lem:maximizer-regularity}
+\end{lemma}
+
+The proof is local. If a subsegment failed to maximize, replacing it by a longer causal segment would increase the total length and contradict global maximality. Inside a convex normal neighborhood $U$, the Gauss lemma and the reverse Lorentzian triangle inequality imply that the radial causal geodesic uniquely maximizes length among causal curves contained in $U$; see Ref.\,\cite{ONeill1983} and the review in Ref.\,\cite{MinguzziSanchez2008}. Since a globally maximizing subsegment also maximizes among competitors contained in $U$, these local geodesic segments cover the curve and establish its geodesic regularity up to reparametrization.
+
+\section{Strong causality and causal-diamond compactness}
+\label{sec:strong-causality}
+
+The compactness mechanism of Sec.\,\ref{sec:minkowski-compactness} fails when the causal diamond ceases to be compact. The first example is punctured Minkowski spacetime,
+\be
+ \M'=\R^{1,1}\setminus\{r\},
+ \label{eq:punctured-minkowski}
+\ee
+with the inherited flat metric. Choose $p=(0,0)$, $q=(\Delta t,0)$, and remove the midpoint $r=(\Delta t/2,0)$. Curves that detour around $r$ at smaller and smaller spatial distance converge in the ambient Minkowski space to the vertical geodesic, but that limiting curve is absent from $\M'$. Therefore $\mathcal J(p,q)$ is not compact. More strongly, the flat upper bound in Eq.\,\eqref{eq:minkowski-proper-time-max} remains the supremum,
+\be
+ \sup_{\gamma\in\mathcal C(p,q)}L_g(\gamma)=\Delta t,
+ \label{eq:punctured-supremum}
+\ee
+but it is not attained in $\M'$, because equality would force the missing vertical segment. The same hole destroys the Cauchy property of a time slice below it. For $S=\{t=0\}$, the future half of the timelike line $x=0$ beginning immediately above $r$ is past-inextendible in $\M'$ and never meets $S$.
+
+$\M'$ is an open subset of Minkowski spacetime and is strongly causal, while the diamond $\mathcal J(p,q)$ above is noncompact. The example therefore isolates causal-diamond compactness as an independent global requirement.
+
+A conformal transformation $\widetilde g=\Omega^2g$, with $\Omega>0$, preserves the causal cones because
+\be
+ \widetilde g(v,v)=\Omega^2g(v,v).
+ \label{eq:conformal-causal-character}
+\ee
+Hence chronological and causal relations, causal diamonds, and unparametrized null geodesics are conformal invariants. Lorentzian lengths depend on the conformal factor, which makes the anti-de Sitter example useful for separating causal and metric statements.
+
+Consider the universal cover of two-dimensional anti-de Sitter spacetime, with $t\in\R$ and $0<\sigma<\pi$,
+\be
+ \dd s^2=\frac{L^2}{\sin^2\sigma}\left(-\dd t^2+\dd\sigma^2\right).
+ \label{eq:ads2-metric}
+\ee
+The universal cover removes the periodic identification of global time present in the original anti-de Sitter spacetime, whose periodic timelike orbits are closed. Eq.\,\eqref{eq:ads2-metric} is conformal to the open Minkowski strip. Null curves therefore satisfy
+\be
+ \frac{\dd t}{\dd\sigma}=\pm1.
+ \label{eq:ads-null-rays}
+\ee
+For $p=(0,\sigma_0)$ and $q=(\Delta t,\sigma_1)$, the flat-strip causal diamond reaches the left conformal boundary when $\Delta t\geq\sigma_0+\sigma_1$ and the right boundary when $\Delta t\geq2\pi-\sigma_0-\sigma_1$. Consequently
+\be
+ \mathcal J(p,q)\text{ is noncompact if }\Delta t\geq
+ \min\{\sigma_0+\sigma_1,\,2\pi-\sigma_0-\sigma_1\}.
+ \label{eq:ads-diamond-threshold}
+\ee
+The threshold in Eq.\,\eqref{eq:ads-diamond-threshold} follows entirely from the conformal causal structure of the open strip.
+
+The metric factor determines what happens to proper time. Suppose the left boundary is relevant and $\Delta t>\sigma_0+\sigma_1$. A causal path can travel along nearly null segments from $p$ to $\sigma=\varepsilon$, remain at fixed $\sigma=\varepsilon$ for the remaining coordinate time, and return nearly null to $q$. The available dwell time tends to $\Delta t-\sigma_0-\sigma_1>0$. Along the constant-$\sigma$ segment,
+\be
+ \dd\tau=\frac{L}{\sin\varepsilon}\,\dd t,
+ \label{eq:ads-proper-time-element}
+\ee
+so that the dwell contribution satisfies
+\be
+ \Delta\tau_{\varepsilon}\sim
+ \frac{L(\Delta t-\sigma_0-\sigma_1)}{\varepsilon}
+ \longrightarrow\infty
+ \qquad(\varepsilon\rightarrow0^+).
+ \label{eq:ads-proper-time-divergence}
+\ee
+Thus the Lorentzian distance is infinite for such endpoint pairs. From the center $\sigma=\pi/2$, a light ray reaches either conformal boundary in global coordinate time $\pi/2$. If reflecting boundary conditions are imposed, the round trip takes coordinate time $\pi$, and the static observer at the center measures proper time $\pi L$. The spatial proper distance to the boundary diverges logarithmically.
+
+Timelike geodesics emitted from $(t_0,\sigma_0)$ refocus at the antipodal event $(t_0+\pi,\pi-\sigma_0)$, and there are timelike-related pairs that are not joined by any geodesic; see Ref.\,\cite{HawkingEllis1973}. Thus geodesic connectedness itself can fail for suitable endpoint pairs.
+
+Punctured Minkowski spacetime and the universal anti-de Sitter cover are strongly causal and have noncompact causal diamonds for suitable endpoint pairs. They motivate the compactness clause in global hyperbolicity. Strong causality controls almost-closed causal behavior. A simple violation of chronology is obtained by identifying Minkowski time periodically, $t\sim t+1$, producing a timelike cylinder whose vertical worldlines are closed timelike curves. At the next rung of the causal hierarchy, the standard cylinder-with-slits construction of Hawking and Ellis is causal but not strongly causal: it has no closed causal curve, yet causal curves can leave a neighborhood and return arbitrarily close to their starting event; see Ref.\,\cite{HawkingEllis1973}.
+
+\begin{definition}[Strong causality]
+A spacetime is strongly causal at $p\in\M$ if every neighborhood $U$ of $p$ contains a causally convex neighborhood $V$ of $p$, meaning that the intersection of any causal curve with $V$ is connected. It is strongly causal if this holds at every point.
+\label{def:strong-causality}
+\end{definition}
+
+Strong causality has two consequences used in these notes. First, the Alexandrov topology generated by sets $I^+(a)\cap I^-(b)$ agrees with the manifold topology. Second, strong causality implies non-partial imprisonment and hence non-total imprisonment: an inextendible causal curve cannot remain forever inside a compact set. These implications are discussed systematically in Refs.\,\cite{MinguzziSanchez2008,Minguzzi2019}.
+
+The curved-spacetime analogue of Eq.\,\eqref{eq:h-length-bound} is a compact-set estimate obtained from local cone control and causal convexity.
+
+\begin{lemma}[Uniform auxiliary length on compact sets]
+Let $(\M,g)$ be strongly causal, let $h$ be any auxiliary Riemannian metric, and let $K\subset\M$ be compact. There exists a constant $C_K>0$ such that every causal curve $\gamma$ with image contained in $K$ satisfies
+\be
+ L_h(\gamma)\leq C_K.
+ \label{eq:compact-h-length-bound}
+\ee
+\label{lem:compact-h-length}
+\end{lemma}
+
+For each point of $K$, first choose a coordinate neighborhood $W_i$ with compact closure and a coordinate $x_i^0$ that increases on future-directed causal vectors. Compactness of the set of $h$-unit future causal vectors over $\overline W_i$ gives a constant $\kappa_i>0$ such that
+\be
+ \dd x_i^0(v)\geq \kappa_i |v|_h
+ \label{eq:local-cone-bound}
+\ee
+for every future-directed causal $v$ based in $W_i$. Strong causality then provides a causally convex neighborhood $U_i\subset W_i$ of the chosen point. If a causal segment $\alpha$ is parametrized by $h$-arclength and remains in $U_i$, integration of Eq.\,\eqref{eq:local-cone-bound} gives
+\be
+ L_h(\alpha)\leq
+ \frac{\sup_{U_i}x_i^0-\inf_{U_i}x_i^0}{\kappa_i}
+ =:c_i.
+ \label{eq:local-h-length-bound}
+\ee
+Choose finitely many such neighborhoods covering $K$. Causal convexity makes the intersection of a causal curve with each $U_i$ connected. The corresponding parameter intervals cover the curve, so summing the local estimates gives
+\be
+ L_h(\gamma)\leq\sum_i c_i=:C_K.
+ \label{eq:finite-cover-length-bound}
+\ee
+A more general form assumes only non-total imprisonment and yields the same compact-set bound; see Ref.\,\cite{Minguzzi2019}, together with Ref.\,\cite{Beem1996}. In the endpoint limit-curve argument below, non-total imprisonment excludes arbitrarily long causal curves trapped in a fixed compact set, while Eq.\,\eqref{eq:finite-cover-length-bound} provides the quantitative estimate available under strong causality.
+
+The conformal class of anti-de Sitter spacetime also illustrates a classical characterization of global hyperbolicity. On the open strip $0<\sigma<\pi$, consider the flat representative
+\be
+ g_0=-\dd t^2+\dd\sigma^2.
+ \label{eq:flat-strip-metric}
+\ee
+Its Lorentzian distance is finite and satisfies $d_{g_0}(p,q)\leq t_q-t_p$ for every causally related pair, while causal diamonds can approach the missing strip boundary and fail to be compact. Finiteness for one conformal representative is therefore insufficient. The classical result recorded in Ref.\,\cite{Beem1996} states that a strongly causal spacetime is globally hyperbolic if and only if the Lorentzian distance is finite for every metric in its conformal class. Eq.\,\eqref{eq:ads-proper-time-divergence} shows directly that the anti-de Sitter representative itself has infinite time separation for suitable endpoints. A related result of Ref.\,\cite{Minguzzi2009} characterizes global hyperbolicity under non-total imprisonment by continuity of the Lorentzian distance for every metric in the conformal class.
+
+\section{Global hyperbolicity}
+\label{sec:global-hyperbolicity}
+
+The classical definition of global hyperbolicity combines the local causal control of strong causality with a global compactness requirement.
+
+\begin{definition}[Global hyperbolicity]
+A spacetime $(\M,g)$ is globally hyperbolic if it is strongly causal and, for every $p,q\in\M$ with $p\leq q$, the causal diamond
+\be
+ \Dmd{p}{q}=J^+(p)\cap J^-(q)
+ \label{eq:gh-diamond}
+\ee
+is compact.
+\label{def:global-hyperbolicity}
+\end{definition}
+
+The causality clause in Def.\,\ref{def:global-hyperbolicity} has been progressively weakened in modern formulations. Bernal and S\'anchez showed that causality plus compact diamonds suffices, Ref.\,\cite{BernalSanchez2007}. Hounnonkpe and Minguzzi subsequently proved that for noncompact spacetimes of dimension greater than two, compactness of all causal diamonds alone already implies global hyperbolicity, so no separate causality condition is required, Ref.\,\cite{HounnonkpeMinguzzi2019}. The classical definition remains pedagogically useful because it separates the two mechanisms exposed in Sec.\,\ref{sec:strong-causality}: exclusion of almost-closed causal behavior and compactness of the regions through which endpoint-fixed causal curves can pass.
+
+A second characterization uses Cauchy hypersurfaces. An achronal set contains no pair of points related by a timelike curve; an acausal set contains no distinct pair related by any causal curve. A Cauchy hypersurface is a subset met exactly once by every inextendible timelike curve. If the hypersurface is acausal, as every smooth spacelike Cauchy hypersurface is, then every inextendible causal curve meets it exactly once. For a merely achronal Cauchy hypersurface, an inextendible causal curve can contain a null segment lying in the hypersurface, so the correct causal-curve statement is that it meets the hypersurface at least once.
+
+Spacelikeness and achronality by themselves do not imply the Cauchy property. In two-dimensional Minkowski spacetime the hyperbola
+\be
+ S=\{(t,x):t=\sqrt{1+x^2}\}
+ \label{eq:noncauchy-hyperboloid}
+\ee
+is smooth, spacelike, and achronal, but it is not Cauchy. A uniformly accelerated timelike worldline in the right Rindler wedge can remain disjoint from $S$ for its entire inextendible history.
+
+\begin{definition}[Domain of dependence]
+Let $S\subset\M$ be a closed achronal set. Define
+\begin{align}
+ D^+(S)&=\{p:\text{every past-inextendible causal curve through $p$ meets $S$}\}, \label{eq:Dplus}\\
+ D^-(S)&=\{p:\text{every future-inextendible causal curve through $p$ meets $S$}\}, \label{eq:Dminus}\\
+ D(S)&=D^+(S)\cup D^-(S). \label{eq:domain-dependence}
+\end{align}
+\label{def:domain-dependence}
+\end{definition}
+
+The role of the location of a hole can now be stated precisely. If an event $r$ is removed with $r\in J^+(S)\cap J^-(p)$, then a past-inextendible causal curve through $p$ can terminate at the missing event before reaching $S$, so $p$ need not belong to $D^+(S)$. For closed achronal $S$, the future Cauchy horizon is defined by
+\be
+ H^+(S)=\overline{D^+(S)}\setminus I^-(D^+(S)),
+ \label{eq:future-cauchy-horizon}
+\ee
+with $H^-(S)$ defined by time reversal. The horizon is the boundary beyond which the data on $S$ cease to control all causal histories. The classical treatment is due to Geroch, Ref.\,\cite{Geroch1970}; see also Refs.\,\cite{HawkingEllis1973,Minguzzi2019}.
+
+Anti-de Sitter spacetime supplies a concrete domain-of-dependence example. In the universal cover of Eq.\,\eqref{eq:ads2-metric}, let
+\be
+ S=\{t=0,\ 0<\sigma<\pi\}.
+ \label{eq:ads-initial-slice}
+\ee
+A causal curve reaches a conformal boundary before $S$ whenever the time coordinate exceeds the spatial null travel time to that boundary. Therefore
+\be
+ D(S)=\left\{(t,\sigma):|t|<\min\{\sigma,\pi-\sigma\}\right\}.
+ \label{eq:ads-domain-dependence}
+\ee
+The four null segments obtained by saturating Eq.\,\eqref{eq:ads-domain-dependence} are Cauchy horizons. Null signals reach the conformal boundary in finite global time, as Eq.\,\eqref{eq:ads-null-rays} shows. Initial data on $S$ therefore determine hyperbolic evolution only inside this region; extending the evolution beyond it requires boundary conditions at conformal infinity.
+
+Global hyperbolicity is equivalent to the existence of a Cauchy hypersurface. Geroch established the topological splitting, and Bernal and S\'anchez proved the smooth spacelike version; see Refs.\,\cite{Geroch1970,BernalSanchez2003,BernalSanchez2005}. A globally hyperbolic spacetime admits a smooth temporal function $\mathcal T:\M\rightarrow\R$ whose level sets are smooth spacelike Cauchy hypersurfaces and a global splitting
+\begin{align}
+ \M&\cong\R\times\Sigma, \label{eq:global-splitting-topology}\\
+ g&=-\beta(\mathcal T,y)\,\dd\mathcal T^2+k_{\mathcal T},\qquad y\in\Sigma,\quad \beta>0, \label{eq:global-splitting-metric}
+\end{align}
+where $y$ denotes a point of $\Sigma$ and $k_{\mathcal T}$ is a smoothly varying family of Riemannian metrics on the slices $\Sigma_{\mathcal T}$.
+
+\begin{theorem}[Cauchy characterization of global hyperbolicity]
+A time-oriented spacetime is globally hyperbolic if and only if it admits a Cauchy hypersurface. Every globally hyperbolic spacetime admits smooth spacelike Cauchy hypersurfaces and a smooth splitting of the form given in Eqs.\,\eqref{eq:global-splitting-topology} and \eqref{eq:global-splitting-metric}.
+\label{thm:cauchy-gh}
+\end{theorem}
+
+The splitting theorem supplies a global causal framework for initial-value problems. Dynamical regularity of a particular nonlinear field equation requires additional analysis, and singularities can form during the evolution. Global hyperbolicity isolates the causal part of predictability by providing Cauchy hypersurfaces and compact causal diamonds.
+
+\section{Limit curves and the Avez--Seifert theorem}
+\label{sec:limit-curves}
+
+The endpoint form of the limit-curve theorem is sufficient for the Avez--Seifert argument. It is stated here in the form needed below; the inextendible form is deferred to Sec.\,\ref{sec:what-next}. See Ref.\,\cite{Minguzzi2008} and the systematic treatment in Ref.\,\cite{Minguzzi2019}.
+
+\begin{theorem}[Endpoint limit-curve theorem]
+Let $(\M,g)$ be a non-totally imprisoning spacetime. Let $\gamma_n$ be future-directed causal curves from $p_n$ to $q_n$, where $p_n\to p$, $q_n\to q$, and $p\neq q$. Suppose every image is contained in one compact set $K$. Then, after suitable parametrization and passage to a subsequence, $\gamma_n$ converges uniformly to a future-directed causal curve from $p$ to $q$.
+\label{thm:limit-curve-endpoint}
+\end{theorem}
+
+Under strong causality, Lemma\,\ref{lem:compact-h-length} supplies the uniform $h$-length bound on compact sets used in this endpoint form.
+
+Define the Lorentzian distance, or time-separation function, by
+\be
+ d_g(p,q)=\sup_{\gamma\in\mathcal C(p,q)}L_g(\gamma),
+ \label{eq:lorentzian-distance}
+\ee
+with $d_g(p,q)=0$ when no future-directed causal curve joins $p$ to $q$. If $K=\mathcal J(p,q)$ is compact, the Lorentzian norm and $h$-norm are uniformly comparable on causal vectors over $K$: there is $A_K>0$ such that
+\be
+ \sqrt{-g(v,v)}\leq A_K\sqrt{h(v,v)}
+ \label{eq:norm-comparison}
+\ee
+for every causal $v\in TK$. Combining Eq.\,\eqref{eq:norm-comparison} with Lemma\,\ref{lem:compact-h-length} yields a finite uniform upper bound on $L_g(\gamma)$ for all causal curves from $p$ to $q$. Hence the supremum in Eq.\,\eqref{eq:lorentzian-distance} is finite before a maximizing sequence is chosen.
+
+The historical existence result is the Avez--Seifert theorem, originating in Refs.\,\cite{Avez1963,Seifert1967}; modern formulations and proofs are given in Refs.\,\cite{Beem1996,Minguzzi2019}.
+
+\begin{theorem}[Avez--Seifert]
+Let $(\M,g)$ be globally hyperbolic, let $p\neq q$, and assume $p\leq q$. Then $d_g(p,q)<\infty$ and there exists a future-directed causal geodesic $\gamma$ from $p$ to $q$ such that
+\be
+ L_g(\gamma)=d_g(p,q).
+ \label{eq:avez-seifert-maximizer}
+\ee
+If $p\ll q$, then $d_g(p,q)>0$ and every maximizer is timelike. If $p\leq q$ and $p\not\ll q$, then $d_g(p,q)=0$ and every causal curve from $p$ to $q$ is a null pregeodesic.
+\label{thm:avez-seifert}
+\end{theorem}
+
+Global hyperbolicity makes $K=\mathcal J(p,q)$ compact and supplies non-total imprisonment. The norm comparison in Eq.\,\eqref{eq:norm-comparison}, together with Lemma\,\ref{lem:compact-h-length}, proves $d_g(p,q)<\infty$. When $p\ll q$, choose a maximizing sequence $\gamma_n$ with $L_g(\gamma_n)\rightarrow d_g(p,q)$. Thm.\,\ref{thm:limit-curve-endpoint} gives a uniformly convergent subsequence with causal limit $\gamma$ from $p$ to $q$. Upper semicontinuity yields
+\be
+ L_g(\gamma)\geq\limsup_{n\rightarrow\infty}L_g(\gamma_n)=d_g(p,q).
+ \label{eq:avez-upper-semicontinuity}
+\ee
+The definition of the supremum gives the opposite inequality, so Eq.\,\eqref{eq:avez-seifert-maximizer} follows. Lemma\,\ref{lem:maximizer-regularity} then identifies the maximizer locally with radial geodesic segments and hence globally with a timelike geodesic up to reparametrization.
+
+If $p\leq q$ and $p\not\ll q$, the push-up property implies that every causal curve from $p$ to $q$ is achronal and is a null pregeodesic; otherwise a timelike deformation would give $p\ll q$. Its Lorentzian length is therefore zero. In a globally hyperbolic spacetime the causal relation $J^+$ is closed, so $J^+(p)\setminus I^+(p)=\partial J^+(p)$; see Refs.\,\cite{HawkingEllis1973,ONeill1983,Beem1996,Minguzzi2019}.
+
+\begin{proposition}[Continuity of the time separation]
+In a globally hyperbolic spacetime, $d_g:\M\times\M\rightarrow[0,\infty)$ is finite and continuous.
+\label{prop:time-separation-continuity}
+\end{proposition}
+
+Finiteness was established above. Lower semicontinuity of $d_g$ holds on every spacetime; see Refs.\,\cite{MinguzziSanchez2008,Minguzzi2019}. It remains to prove upper semicontinuity. Let $(p_n,q_n)\to(p,q)$ and pass to a subsequence realizing $\limsup d_g(p_n,q_n)$.
+
+First suppose $p=q$. Choose a coordinate neighborhood $W$ of $p$ as in the proof of Lemma\,\ref{lem:compact-h-length}, with compact closure, a local time coordinate $x^0$, and a constant $\kappa>0$ satisfying Eq.\,\eqref{eq:local-cone-bound} on $W$. On $\overline W$ choose $A_W>0$ so that Eq.\,\eqref{eq:norm-comparison} holds. Given $\varepsilon>0$, strong causality provides a causally convex neighborhood $V\subset W$ containing $p$ whose $x^0$-oscillation is smaller than $\varepsilon\kappa/A_W$. For all sufficiently large $n$, both endpoints lie in $V$. Every causal curve from $p_n$ to $q_n$ is then contained in $V$, and Eqs.\,\eqref{eq:local-h-length-bound} and \eqref{eq:norm-comparison} give
+\be
+ d_g(p_n,q_n)\leq A_W\,\frac{\sup_V x^0-\inf_V x^0}{\kappa}<\varepsilon.
+ \label{eq:distance-diagonal-continuity}
+\ee
+Thus $d_g(p_n,q_n)\to0=d_g(p,p)$.
+
+Now suppose $p\neq q$. If the selected limit superior is zero, the desired inequality follows from $d_g\geq0$. If it is positive, take $p_-\ll p$ and $q\ll q_+$. For all sufficiently large $n$, one has $p_-\ll p_n$ and $q_n\ll q_+$, and an Avez--Seifert maximizer $\gamma_n$ from $p_n$ to $q_n$ lies in the compact diamond
+\be
+ K=J^+(p_-)\cap J^-(q_+).
+ \label{eq:continuity-common-diamond}
+\ee
+Thm.\,\ref{thm:limit-curve-endpoint} yields a subsequence converging to a causal curve $\gamma$ from $p$ to $q$. Upper semicontinuity of Lorentzian length gives
+\begin{align}
+ \limsup_{n\to\infty}d_g(p_n,q_n)
+ &=\limsup_{n\to\infty}L_g(\gamma_n) \\
+ &\leq L_g(\gamma)\leq d_g(p,q).
+ \label{eq:distance-upper-semicontinuity}
+\end{align}
+Therefore $d_g$ is upper semicontinuous and, together with lower semicontinuity, continuous; see Refs.\,\cite{MinguzziSanchez2008,Minguzzi2019}.
+
+The Avez--Seifert theorem is the global existence input required by many singularity arguments. Global hyperbolicity produces an extremizing causal geodesic, while local differential geometry constrains the interval on which it remains maximizing. Conjugate points generated through geodesic focusing under suitable curvature hypotheses destroy maximality beyond the first appropriate conjugate point. The singularity theorems combine these global and local statements.
+
+\section{Inextendible limit curves}
+\label{sec:what-next}
+
+Limits of inextendible causal curves require a complete auxiliary Riemannian metric. Every smooth paracompact manifold admits such a metric by the theorem of Nomizu and Ozeki, Ref.\,\cite{NomizuOzeki1961}. Let $h$ be complete and let $d_h$ be its distance. Hopf--Rinow makes every closed finite-radius ball compact,
+\be
+ \overline B_h(p,R)=\{q\in\M:d_h(p,q)\leq R\}.
+ \label{eq:closed-h-ball}
+\ee
+If a future-inextendible causal curve had finite total $h$-length, its tail would be Cauchy for $d_h$. Completeness would give an endpoint in $\M$ and hence a continuous extension. A future-inextendible causal curve parametrized by $h$-arclength therefore has parameter domain $[0,\infty)$.
+
+\begin{theorem}[Inextendible limit-curve theorem]
+Let $h$ be a complete auxiliary Riemannian metric and let $\gamma_n$ be future-inextendible causal curves with convergent initial points, parametrized by $h$-arclength. A diagonal subsequence converges $h$-uniformly on compact parameter intervals to a future-inextendible causal limit curve.
+\label{thm:limit-curve-inextendible}
+\end{theorem}
+
+This form of the limit-curve theorem is the natural compactness tool for causal rays and causal lines; see Refs.\,\cite{Minguzzi2008,Minguzzi2019}. The next step is to combine such global limit curves with differential inequalities along maximizing geodesics. The relevant local objects are geodesic congruences, expansion, shear, vorticity, and the Raychaudhuri equation. Curvature and energy conditions can force the expansion to diverge in finite affine or proper time, producing conjugate points. A maximizing causal geodesic ceases to maximize beyond the relevant conjugate point, and this local focusing behavior can then be combined with global causal hypotheses in the Penrose and Hawking singularity theorems, black-hole horizon theory, and the global geometry of null hypersurfaces; see Refs.\,\cite{HawkingEllis1973,Wald1984,Witten2020,Minguzzi2019}.
