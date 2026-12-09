@@ -139,6 +139,7 @@ gr_witten/
 ├── _skills/
 │   └── SKILL.md
 ├── lecture_01/
+│   ├── README.md
 │   ├── main.tex
 │   ├── main.pdf
 │   ├── references.bib
@@ -161,7 +162,7 @@ gr_witten/
 
 The main.tex, main.pdf and references.bib files form the core lecture. The remaining files are conditional on the actual computational work. Do not add empty folders, placeholder assets or redundant code. Keep build intermediates, caches, temporary files and environment directories out of the repository. Do not add JSON result files; tool-required configuration or dependency metadata is a separate matter.
 
-Keep the root README academic and concise. Update the lecture index and reproduction instructions when new material is published, preserve the established About the author block, and link to each compiled lecture and available supplement. Do not change authorship or add a license without authorization.
+Keep the root README academic and minimal: a brief presentation of the series, a lecture index linking to the individual lecture directories, a link to these guidelines, and the established About the author and citation sections. Place all lecture-specific descriptions, prerequisites, references, artifact links, verification counts, file inventories and reproduction instructions in the corresponding lecture's README.md. Update both the lecture index and the relevant lecture README when publishing new material. Do not change authorship or add a license without authorization.
 
 Commit to main when the author explicitly requests publication or repository updates. Do not push every intermediate revision. Group a coherent lecture or supplement update into a descriptive commit. Check the current branch state before writing, preserve unrelated files and earlier lectures, and avoid force-pushes. Verify the published tree, file contents and compiled PDFs after the commit. Do not create or run automated GitHub Actions workflows without a specific request.
 
