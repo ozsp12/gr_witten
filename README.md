@@ -2,13 +2,15 @@
 
 This repository contains academic lecture notes on general relativity and Lorentzian geometry developed from Edward Witten's lectures and written treatments of causal structure, together with standard references in mathematical relativity. The notes are independent scholarly expositions: they reorganize the lecture material, supply definitions and intermediate arguments, expand calculations, and place the results within the established literature.
 
-The repository is organized by lecture. Each directory contains the LaTeX source and bibliography for one lecture; the compiled document is generated from the corresponding `main.tex`.
+The repository is organized by lecture. Each directory contains a single LaTeX source file, its bibliography, and the compiled PDF for one lecture.
 
 ## Lecture notes
 
 ### Lecture 01 — Causality, Compactness, and Global Hyperbolicity
 
 [**lecture_01/**](lecture_01/) develops the passage from local Lorentzian causal cones to the global compactness properties used in causality theory. The lecture treats causal curves and causal diamonds, compactness mechanisms in Minkowski spacetime, strong causality and non-imprisonment, punctured Minkowski spacetime, the universal cover of anti-de Sitter spacetime, Cauchy hypersurfaces and domains of dependence, limit-curve arguments, Lorentzian time separation, and the Avez–Seifert theorem.
+
+[Lecture 01 — compiled PDF](lecture_01/main.pdf)
 
 The presentation distinguishes results proved directly in the notes from results quoted from the literature. The flat-spacetime arguments are developed explicitly before the corresponding global Lorentzian statements are introduced.
 
@@ -19,8 +21,8 @@ gr_witten/
 ├── README.md
 └── lecture_01/
     ├── main.tex
-    ├── body.tex
-    └── references.bib
+    ├── references.bib
+    └── main.pdf
 ~~~
 
 Additional lectures will be added as `lecture_02/`, `lecture_03/`, and so forth, preserving the same shallow structure.
