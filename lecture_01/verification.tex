@@ -1,0 +1,181 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,caption,geometry,fancyhdr,microtype,setspace}
+\usepackage{newtxtext,newtxmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\geometry{left=25mm,right=20mm,top=23mm,bottom=23mm}
+\setstretch{1.06}
+\setlength{\parindent}{1cm}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Computational Supplement to Lecture 01}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\renewcommand{\footrulewidth}{.4pt}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title{\bfseries Computational Supplement to Lecture 01\\[3pt]\large Causality, Compactness, and Global Hyperbolicity}
+\author{Osvaldo L. Santos-Pereira\\\normalsize Physics Institute, Universidade Federal do Rio de Janeiro, Brazil}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This supplement records reproducible symbolic and numerical checks of explicit examples and estimates in Lecture 01. Sixteen symbolic, nineteen numerical, and two exact-arithmetic checks passed. Four candidate formal checks are provided in Lean 4 but remain unexecuted. The computations address the flat-spacetime length bounds, partition approximations and upper semicontinuity, punctured Minkowski spacetime, two-dimensional anti-de Sitter spacetime, and representative local norm estimates. The analytical proofs and the general global results remain those of the lecture notes and the cited literature.
+\end{abstract}
+\section{Scope and reproducibility}
+The equation numbers used below refer to the final version of Lecture 01, available in \file{main.pdf}. Its principal sources are Refs.\,\cite{Witten2020,HawkingEllis1973,Minguzzi2019}. The supplement is an independent computational check of the concrete examples, with the random seed fixed at 539. Each numerical check records an absolute residual or a nonnegative violation of the relevant inequality and an explicit tolerance. The results are exported as comma-separated tables; the seven figures are rendered in monochrome. The numerical samples give evidence for the implemented examples, while exact symbolic identities and the original proofs provide their analytical basis. The general Avez--Seifert, limit-curve and splitting theorems are outside the scope of formal verification here.
+
+\noindent\textbf{Reproduction.} From the directory \file{lecture_01/}, execute\par\noindent\texttt{python -m pip install -r requirements.txt}\par\noindent followed by \file{python verify.py}. Compile this document by running \file{pdflatex verification.tex} twice. The generated tables contain full precision; the displayed values below are rounded for readability.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Method & Passed & Failed & Skipped\\
+\midrule
+Symbolic (SymPy) &16&0&0\\
+Numerical (NumPy/SciPy) &19&0&0\\
+Exact rational arithmetic &2&0&0\\
+Formal (Lean 4, candidate) &0&0&4\\
+\midrule
+Total &37&0&4\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Status of the 41 recorded checks. The formal checks were not executed because Lean/Lake was unavailable.}
+\end{center}
+\clearpage
+\section{Flat-spacetime estimates and upper semicontinuity}
+Let $\eta=\operatorname{diag}(-1,1,\ldots,1)$ and $h=\operatorname{diag}(1,\ldots,1)$. For a polygonal future-directed causal curve with increments $(\delta t_j,\delta\boldsymbol{x}_j)$, the exact segment lengths are
+\begin{align}
+ L_h&=\sum_j\sqrt{\delta t_j^2+|\delta\boldsymbol{x}_j|^2},\\
+ L_g&=\sum_j\sqrt{\delta t_j^2-|\delta\boldsymbol{x}_j|^2}.
+\end{align}
+We constructed 100 polygons in each of one, two and three spatial dimensions with 24 equal-time segments, paired opposite spatial velocities and endpoints $(0,\boldsymbol{0})$, $(1,\boldsymbol{0})$. All 300 examples satisfy Eqs.\,(3.6), (3.8) and (3.11) of the lecture. The normalized auxiliary-arclength estimate is tested segmentwise and therefore extends to unions of segments by additivity. The sharp upper auxiliary-length bound is attained by the null zigzags; their proper time vanishes. The algebraic identity
+\begin{equation}
+ (ac-bd)^2-(a^2-b^2)(c^2-d^2)=(ad-bc)^2
+\end{equation}
+is also verified symbolically. This is the squared reverse Cauchy--Schwarz identity in $1+1$ dimensions, which, together with the future orientation, underlies the reverse triangle inequality. Pairs of causal increments in all three spatial dimensions were tested numerically.
+
+\begin{center}
+\includegraphics[width=.48\linewidth]{figures/minkowski_causal_curves.png}
+\captionof{figure}{Inertial, timelike and piecewise null curves inside the Minkowski causal diamond.}
+\end{center}
+For a zigzag with $2n$ null segments and endpoints $(0,0)$ and $(1,0)$, the spatial amplitude is $1/(2n)$. Its Lorentzian length remains zero, whereas the uniformly approached vertical segment has unit proper time. This realizes the strict inequality in Eq.\,(3.16) of the lecture.
+\begin{center}
+\includegraphics[width=.64\linewidth]{figures/upper_semicontinuity.png}
+\captionof{figure}{Null zigzags and their exact uniform convergence rate $1/(2n)$.}
+\end{center}
+\clearpage
+\section{Partition approximation and punctured Minkowski spacetime}
+For the smooth timelike curve $x(t)=\tfrac14\sin(\pi t)$, $0\leq t\leq1$, the proper time was computed independently by adaptive quadrature of $\sqrt{1-(\pi\cos(\pi t)/4)^2}$. Dyadic partitions give a decreasing sequence of polygonal Lorentzian lengths, in agreement with Eqs.\,(3.13)--(3.15) of the lecture. The reference integral is $0.820743003961785$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Segments & Polygonal length & Absolute error\\
+\midrule
+512 & 0.820743682049 & $6.781\times10^{-7}$\\
+1024 & 0.820743173484 & $1.695\times10^{-7}$\\
+2048 & 0.820743046342 & $4.238\times10^{-8}$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Convergence to the independently integrated Lorentzian length. Full series: \file{partition_convergence.csv}.}
+\end{center}
+
+For punctured Minkowski spacetime, set $p=(0,0)$, $q=(1,0)$ and remove $r=(1/2,0)$. Choose the intermediate point $(1/2,\varepsilon)$ with $0<\varepsilon<1/2$. The two straight segments avoid $r$, and their combined proper time is
+\begin{align}
+ \tau_\varepsilon &=2\sqrt{\frac14-\varepsilon^2}=\sqrt{1-4\varepsilon^2},\\
+ 1-\tau_\varepsilon&=2\varepsilon^2+O(\varepsilon^4).
+\end{align}
+The symbolic limit is unity, and the numerical polygon lengths match the analytic formula. In the punctured manifold the equality case is excluded because the straight maximizing segment intersects $r$. This supplies an explicit sequence for Eq.\,(4.2) of the lecture.
+\begin{center}
+\includegraphics[width=.90\linewidth]{figures/punctured_minkowski.png}
+\captionof{figure}{Triangular detours around the missing event and their proper-time deficit. The open circle denotes the removed event.}
+\end{center}
+\clearpage
+\section{Anti-de Sitter causal structure}
+On the open strip $0<\sigma<\pi$, the metric of Eq.\,(4.4) is $g=L^2\sin^{-2}\sigma\,\operatorname{diag}(-1,1)$. For $p=(0,\sigma_0)$ and $q=(\Delta t,\sigma_1)$ with $\Delta t\geq |\sigma_1-\sigma_0|$, the ambient flat diamond has spatial extrema
+\begin{equation}
+ \sigma_{\min}=\frac{\sigma_0+\sigma_1-\Delta t}{2},\qquad
+ \sigma_{\max}=\frac{\sigma_0+\sigma_1+\Delta t}{2}.
+\end{equation}
+Consequently contact with the missing boundary occurs when $\sigma_{\min}\leq0$ or $\sigma_{\max}\geq\pi$. The 36 exact rational cases, expressed in multiples of $\pi$, agree with the criterion of Eq.\,(4.6), including equality and null-related endpoints.
+\begin{center}
+\includegraphics[width=.90\linewidth]{figures/ads_causal_diamonds.png}
+\captionof{figure}{Diamonds for $\sigma_0=\sigma_1=\pi/2$ and three time intervals. Dashed vertical lines indicate the excluded boundary. The equality case touches the boundary in the closure.}
+\end{center}
+If the path reaches $\sigma=\varepsilon$ along a null segment, waits at fixed $\sigma$, and follows another null segment to $q$, its dwell time and proper time satisfy
+\begin{align}
+ A&=\Delta t-\sigma_0-\sigma_1,\\
+ \Delta t_{\rm dwell}&=A+2\varepsilon,\qquad
+ \Delta\tau_\varepsilon=L\frac{A+2\varepsilon}{\sin\varepsilon}.
+\end{align}
+For $A>0$, $\varepsilon\Delta\tau_\varepsilon\to LA$, verifying Eq.\,(4.8). At $A=0$, this particular family instead gives $\Delta\tau_\varepsilon\to 2L$. The latter calculation concerns the dwell family only; it makes no assertion about the supremum over all curves at threshold. The symbolic antiderivative $\int\csc\sigma\,\dd\sigma=\log\tan(\sigma/2)$ independently confirms logarithmic divergence of spatial distance toward the boundary.
+\begin{center}
+\includegraphics[width=.52\linewidth]{figures/ads_proper_time_divergence.png}
+\captionof{figure}{Dwell contribution for $L=1$, $\sigma_0=1.1$, $\sigma_1=1.3$, and $\Delta t=3.4$. At $\varepsilon=10^{-5}$ the scaled result differs from its limit $LA=1$ by $2.000002\times10^{-5}$.}
+\end{center}
+\clearpage
+\section{Geodesic integration, domains of dependence and local bounds}
+Metric differentiation yields the nonzero connection coefficients
+\begin{equation}
+ \Gamma^t_{t\sigma}=\Gamma^t_{\sigma t}=\Gamma^\sigma_{tt}=\Gamma^\sigma_{\sigma\sigma}=-\cot\sigma.
+\end{equation}
+The script derives the connection from the metric, then integrates the proper-time geodesic system with DOP853 (relative tolerance $2\times10^{-11}$, absolute tolerance $2\times10^{-12}$). For $L=1$, seven geodesics start at $(0,1.1)$ with rapidities $-1.2,-0.8,-0.4,0,0.4,0.8,1.2$. The initial velocities are $\dot t=\sin\sigma_0\cosh\chi$ and $\dot\sigma=\sin\sigma_0\sinh\chi$. All seven trajectories arrive near $(\pi,\pi-1.1)$ at proper time $\pi$. The conserved energy is $E=\dot t/\sin^2\sigma$. The residual checks use the metric normalization, energy drift, and a centered finite difference of the solver's dense output.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Maximum error or residual & Observed & Tolerance\\
+\midrule
+Refocusing endpoint (coordinate norm) & $1.730\times10^{-14}$ & $10^{-8}$\\
+Timelike normalization & $1.791\times10^{-13}$ & $10^{-8}$\\
+Energy conservation & $3.864\times10^{-13}$ & $10^{-8}$\\
+Finite-difference ODE residual & $9.803\times10^{-10}$ & $10^{-6}$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Numerical geodesic diagnostics. Each trajectory contains 401 output points. The finite-difference residual is a diagnostic, not a rigorous global integration-error bound.}
+\end{center}
+\begin{center}
+\begin{minipage}[t]{.49\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/ads_geodesic_refocusing.png}
+\captionof{figure}{Seven timelike geodesics refocus at the antipodal event.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/ads_cauchy_horizons.png}
+\captionof{figure}{Domain of dependence of $S=\{t=0\}$ and its null horizons.}
+\end{minipage}
+\end{center}
+For the same conformal strip, the nearest boundary is a null coordinate time $\min(\sigma,\pi-\sigma)$ away. The 35 exact endpoint checks classify $|t|<\min(\sigma,\pi-\sigma)$, including the excluded equality cases, in agreement with Eq.\,(5.8). The spacelike hyperbola of Eq.\,(5.2) has induced metric $\dd x^2/(1+x^2)$; the uniformly accelerated trajectory $(\sinh u,\cosh u)$ is timelike and disjoint from it. These statements are checked symbolically. On the compact AdS substrip $\pi/4\leq\sigma\leq3\pi/4$ with $L=1$ and $h=\dd t^2+\dd\sigma^2$, the constants $\kappa=1/\sqrt2$ and $A_K=\sqrt2$ satisfy the bounds in Eqs.\,(4.10) and (6.2), as tested on 1000 future causal vectors.
+\clearpage
+\section{Formal verification and audit record}
+The file \file{Verification.lean} contains candidate formal statements over $\mathbb R$ for convexity of the closed $1+1$ future cone, the squared flat length-integrand bounds, the reverse Cauchy--Schwarz algebraic inequality, and invariance of the nonpositive causal sign under a positive conformal factor. The file contains proof scripts, with no admitted proof placeholders, but was not checked by a Lean kernel in the environment used to generate this report. All four formal check groups are consequently marked \texttt{SKIPPED}. The supplied Lake configuration targets Lean and Mathlib v4.19.0; once that environment is installed and its dependencies obtained, use \file{lake update}, \file{lake exe cache get}, and \file{python verify.py --lean}. Kernel acceptance must be established by execution before the formal checks can be reported as passed.
+
+The numerical checks are reproducible examples, not formal verification of the general manifold-level theorems. In particular, finite samples cannot establish compactness of arbitrary causal-curve spaces, continuity of time separation on every globally hyperbolic spacetime, or the Avez--Seifert existence theorem. The general results use the geometric and analytic arguments of the lecture and Refs.\,\cite{Beem1996,Minguzzi2008,Minguzzi2019}. No changes were made to the main lecture manuscript.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+CSV file (under \file{tables/}) & Content\\
+\midrule
+\file{verification_summary.csv} & All 41 check groups, expected and observed results, tolerances, methods, status and notes.\\
+\file{environment.csv} & Library versions, Python version and random seed.\\
+\file{minkowski_length_bounds.csv} & 300 polygons, lengths, endpoints and bound violations.\\
+\file{zigzag_convergence.csv} & Eight null zigzag resolutions and exact uniform amplitudes.\\
+\file{partition_convergence.csv} & Twelve dyadic partitions and independent quadrature reference.\\
+\file{punctured_minkowski.csv} & Eight detours, length and asymptotic deficit.\\
+\file{ads_diamond_thresholds.csv} & 36 exact rational diamond classifications.\\
+\file{ads_proper_time.csv} & 21 boundary approaches and threshold comparison.\\
+\file{ads_cauchy_horizons.csv} & 35 exact null-escape classifications.\\
+\file{ads_geodesics.csv} & 2807 geodesic sample points and numerical diagnostics.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Machine-readable outputs. Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0 and Matplotlib 3.10.8 were used. The PDF records this run; the CSV is the authoritative detailed audit.}
+\end{center}
+\begin{thebibliography}{5}
+\bibitem{Witten2020} E. Witten, Light Rays, Singularities, and All That, \emph{Rev. Mod. Phys.} \textbf{92}, 045004 (2020). \href{https://doi.org/10.1103/RevModPhys.92.045004}{DOI}.
+\bibitem{HawkingEllis1973} S. W. Hawking and G. F. R. Ellis, \emph{The Large Scale Structure of Space-Time}, Cambridge University Press (1973).
+\bibitem{Minguzzi2019} E. Minguzzi, Lorentzian Causality Theory, \emph{Living Rev. Relativ.} \textbf{22}, 3 (2019). \href{https://doi.org/10.1007/s41114-019-0019-x}{DOI}.
+\bibitem{Beem1996} J. K. Beem, P. E. Ehrlich, and K. L. Easley, \emph{Global Lorentzian Geometry}, 2nd ed., Marcel Dekker (1996).
+\bibitem{Minguzzi2008} E. Minguzzi, Limit Curve Theorems in Lorentzian Geometry, \emph{J. Math. Phys.} \textbf{49}, 092501 (2008). \href{https://doi.org/10.1063/1.2973048}{DOI}.
+\end{thebibliography}
+\end{document}

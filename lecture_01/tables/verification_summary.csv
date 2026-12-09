@@ -1,0 +1,42 @@
+test_id,section,equation,description,method,framework,framework_version,expected_result,computed_result,absolute_error,tolerance,status,detail
+S01,2,(2.7)-(2.8),Causal tangent norm in time parametrization,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S02,3,"(3.5),(3.10)",Squared auxiliary and Lorentzian integrands from metric contractions,Symbolic,SymPy,1.14.0,both zero,"[0, 0]",0,0,PASS,
+S03,3,(3.3),Oscillatory family: displacement at 1/(2n),Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S04,3,(3.3),Oscillatory family: parameter interval tends to zero,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S05,3,(3.12)-(3.14),Lorentzian reverse Cauchy-Schwarz identity in 1+1,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+N01,3,(3.6),Auxiliary-length bound on 300 causal polygons,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N02,3,(3.11),Proper-time upper bound on the same polygons,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N03,3,(3.8),Normalized h-arclength lower time-increment bound,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N04,3,(3.12)-(3.14),Reverse triangle inequality on 300 causal increment pairs,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N05,3,(3.1),Endpoint construction error,Numerical,NumPy,2.3.5,residual <= tolerance,4.451518119520777e-16,4.451518119520777e-16,1e-10,PASS,
+N06,3,"(3.6),(3.16)",Zigzags saturate upper auxiliary bound and have zero proper time,Numerical,NumPy,2.3.5,residual <= tolerance,4.440892098500626e-16,4.440892098500626e-16,1e-10,PASS,
+N07,3,"(3.7),(3.13)",Straight null segment and inertial segment length checks,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+S06,3,(3.16),Zigzag uniform error tends to zero,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+N08,3,(3.13)-(3.15),Dyadic partition upper bounds and monotone refinement,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N09,3,(3.14),Finest polygonal approximation vs independent quadrature,Numerical,SciPy,1.17.0,residual <= tolerance,4.238055140159958e-08,4.2380551401599575e-08,1e-06,PASS,
+S07,4,(4.2),Detour proper-time limit,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+N10,4,(4.2),Triangular detour proper-time formula,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N11,4,(4.2),Detours remain below supremum and approach it monotonically,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+S08,4,(4.4),All eight Christoffel components from metric differentiation,Symbolic,SymPy,1.14.0,all zero,"[0, 0, 0, 0, 0, 0, 0, 0]",0,0,PASS,
+S09,4,(4.3)-(4.5),Conformal null tangent (+ spatial direction),Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S10,4,(4.3)-(4.5),Conformal null tangent (- spatial direction),Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S11,4,(4.8),Scaled dwell proper-time asymptote,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S12,4,(4.8),Dwell contribution exactly at left threshold has finite limit,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S13,4,(4.4),Spatial distance primitive: log tan(sigma/2),Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+E01,4,(4.6),Exact rational boundary-contact classification,Exact,Python fractions,,all cases agree,36/36,0,0,PASS,Includes null-related and threshold-equality cases.
+N12,4,(4.8),Scaled AdS dwell time approaches positive asymptotic coefficient,Numerical,NumPy,2.3.5,residual <= tolerance,2.000001666724316e-05,2.000001666724316e-05,3e-05,PASS,
+N13,4,(4.8),Threshold-equality dwell contribution approaches 2L,Numerical,NumPy,2.3.5,residual <= tolerance,3.33333360913457e-11,3.33333360913457e-11,1e-09,PASS,
+E02,5,(5.8),Exact null-escape classification including horizons,Exact,Python fractions,,all cases agree,35/35,0,0,PASS,Finite explicit endpoint cases; not a global theorem proof.
+N14,4,Sec. 4,Antipodal refocusing for seven initial rapidities,Numerical,SciPy,1.17.0,residual <= tolerance,1.729669038588217e-14,1.7296690385882172e-14,1e-08,PASS,
+N15,4,(4.4),Timelike normalization along all integrated geodesics,Numerical,SciPy,1.17.0,residual <= tolerance,1.790789738720377e-13,1.7907897387203775e-13,1e-08,PASS,
+N16,4,(4.4),Conserved energy along all integrated geodesics,Numerical,SciPy,1.17.0,residual <= tolerance,3.863576125695545e-13,3.863576125695545e-13,1e-08,PASS,
+N17,4,(4.4),Dense-output finite-difference geodesic residual,Numerical,SciPy,1.17.0,residual <= tolerance,9.803382550188644e-10,9.803382550188644e-10,1e-06,PASS,Centered difference step 1e-5; residual is not a global error bound.
+N18,4,(4.10)-(4.11),Local coordinate cone bound for AdS with Euclidean h,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+N19,6,(6.2),Metric norm comparison on compact AdS substrip,Numerical,NumPy,2.3.5,residual <= tolerance,0,0.0,1e-10,PASS,
+S14,5,(5.2),Induced metric on spacelike hyperbola,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S15,5,(5.2),Rindler worldline timelike normalization,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+S16,5,(5.2),Rindler worldline invariant excludes future hyperbola,Symbolic,SymPy,1.14.0,0,0,0,0,PASS,
+F01,3,"(2.7),(3.7)",Convexity of the closed 1+1 causal cone,Formal,Lean 4,v4.19.0 (target),kernel acceptance,not executed,,,SKIPPED,Lean/Lake not available
+F02,3,"(3.6),(3.11)",Squared flat length integrand bounds,Formal,Lean 4,v4.19.0 (target),kernel acceptance,not executed,,,SKIPPED,Lean/Lake not available
+F03,3,(3.12)-(3.14),Reverse Cauchy-Schwarz identity and inequality,Formal,Lean 4,v4.19.0 (target),kernel acceptance,not executed,,,SKIPPED,Lean/Lake not available
+F04,4,(4.3),Positive conformal factor preserves causal sign,Formal,Lean 4,v4.19.0 (target),kernel acceptance,not executed,,,SKIPPED,Lean/Lake not available
